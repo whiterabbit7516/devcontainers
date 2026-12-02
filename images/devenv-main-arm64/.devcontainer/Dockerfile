@@ -89,9 +89,10 @@ SHELL ["/usr/bin/pwsh", "-nop", "-nol", "-c"]
 # core utilities
 ################################################################################
 
-RUN apt-get install -y -q vim ranger file pciutils direnv ripgrep jq \
+RUN apt-get install -y -q vim ranger file pciutils direnv ripgrep jq jsonnet \
     && rg --version \
-    && jq --version;
+    && jq --version \
+    && jsonnet --version;
 
 # yq 
 WORKDIR /devcontainer/build/yq/
@@ -127,7 +128,7 @@ RUN iwr https://github.com/aristocratos/btop/releases/latest/download/btop-aarch
 # network utilities
 ################################################################################
 
-RUN apt-get install -y -q iputils-ping dnsutils socat ipcalc
+RUN apt-get install -y -q iputils-ping dnsutils socat ipcalc dnsmasq
 RUN echo "wireshark-common wireshark-common/install-setuid boolean true" | sudo debconf-set-selections
 RUN apt-get install -y -q tshark termshark
 
@@ -374,6 +375,14 @@ RUN iwr "https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip" -outfile "aw
     && aws --version
 
 ################################################################################
+# lattitude
+################################################################################
+
+WORKDIR /devcontainer/build/lattitude/
+RUN curl -fsSL https://cli.latitude.sh/install.sh | sh \
+  && lsh --version;
+
+################################################################################
 # kubernetes
 ################################################################################
 
@@ -442,10 +451,17 @@ RUN iwr https://github.com/loft-sh/vcluster/releases/latest/download/vcluster-li
 # teleport
 ################################################################################
 
+WORKDIR /devcontainer/build/teleport/
 RUN apt-get install -y -q teleport \
     && teleport version \
     && tsh version \
     && tctl version
+
+# distro package is out of date
+ RUN iwr https://cdn.teleport.dev/teleport-v18.11.10-linux-arm64-bin.tar.gz -outfile teleport.tar.gz \
+  && tar xzf teleport.tar.gz \
+  && mv ./teleport/tsh /usr/local/bin/tsh \
+  && tsh version
 
 ################################################################################
 # grpc
@@ -520,6 +536,17 @@ RUN iwr https://github.com/deviceinsight/kafkactl/releases/download/v5.18.0/kafk
 #     && curl -fsSL https://raw.githubusercontent.com/AztecProtocol/aztec-packages/refs/heads/master/barretenberg/bbup/install | bash \
 #     && /root/.bb/bbup --noir-version 1.0.0-beta.2 \
 #     && /root/.bb/bb --version
+
+################################################################################
+# cone (conductor1)
+################################################################################
+ 
+ WORKDIR /devcontainer/build/cone/
+ RUN iwr https://github.com/ConductorOne/cone/releases/download/v0.0.41/cone-v0.0.41-linux-arm64.tar.gz -outfile cone.tar.gz \
+   && tar xzf cone.tar.gz \
+   && chmod +x cone \
+   && mv cone /usr/local/bin/cone \
+   && cone --version;
 
 ################################################################################
 # finalization
