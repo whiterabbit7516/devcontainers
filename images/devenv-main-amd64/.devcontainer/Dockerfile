@@ -382,8 +382,10 @@ RUN curl -fsSL https://cli.latitude.sh/install.sh | sh \
 # kubernetes
 ################################################################################
 
-RUN apt-get install -y -q kubectl \
-    && kubectl version --client
+RUN apt-get install -y -q kubectl kubeadm kubelet \
+    && kubectl version --client \
+    && kubeadm version \
+    && kubelet --version
 
 # k9s
 WORKDIR /devcontainer/build/k9s/
