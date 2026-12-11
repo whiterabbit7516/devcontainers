@@ -14,7 +14,7 @@ FROM --platform=linux/amd64 mcr.microsoft.com/devcontainers/base:${IMAGE_VARIANT
 # cache invalidation
 ################################################################################
 
-ARG INVALIDATE_CACHE="counter-48"
+ARG INVALIDATE_CACHE="counter-49"
 ENV INVALIDATE_CACHE=${INVALIDATE_CACHE}
 
 ################################################################################
@@ -124,7 +124,7 @@ RUN iwr https://github.com/aristocratos/btop/releases/latest/download/btop-x86_6
 # network utilities
 ################################################################################
 
-RUN apt-get install -y -q iputils-ping dnsutils socat ipcalc dnsmasq
+RUN apt-get install -y -q iputils-ping dnsutils socat ipcalc dnsmasq wireguard
 RUN echo "wireshark-common wireshark-common/install-setuid boolean true" | sudo debconf-set-selections
 RUN apt-get install -y -q wireshark tshark termshark
 
