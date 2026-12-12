@@ -128,7 +128,10 @@ RUN iwr https://github.com/aristocratos/btop/releases/latest/download/btop-aarch
 # network utilities
 ################################################################################
 
-RUN apt-get install -y -q iputils-ping dnsutils socat ipcalc dnsmasq wireguard
+RUN apt-get install -y -q iputils-ping dnsutils socat ipcalc dnsmasq wireguard \
+    tcpdump mtr-tiny traceroute iproute2 nmap netcat-openbsd iperf3 ethtool \
+    conntrack nftables iputils-arping iputils-tracepath openssl \
+    charon-systemd strongswan-swanctl
 RUN echo "wireshark-common wireshark-common/install-setuid boolean true" | sudo debconf-set-selections
 RUN apt-get install -y -q tshark termshark
 
