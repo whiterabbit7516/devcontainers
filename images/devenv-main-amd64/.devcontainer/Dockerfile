@@ -488,6 +488,17 @@ RUN iwr https://github.com/fullstorydev/grpcui/releases/download/v1.4.1/grpcui_1
 RUN apt-get install -y -q protobuf-compiler protobuf-compiler-grpc libprotobuf-dev
 
 ################################################################################
+# netbird
+################################################################################
+
+WORKDIR /devcontainer/build/netbird/
+RUN iwr https://github.com/netbirdio/netbird/releases/download/v0.85.1/netbird_0.85.1_linux_amd64.tar.gz -outfile netbird.tar.gz \
+  && tar xzf ./netbird.tar.gz netbird \
+  && chmod +x ./netbird \
+  && mv ./netbird /usr/local/bin/netbird \
+  && netbird version;
+
+################################################################################
 # postgres
 ################################################################################
 
