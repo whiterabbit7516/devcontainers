@@ -55,7 +55,7 @@ RUN apt-get install -y -q apt-transport-https ca-certificates curl \
 WORKDIR /devcontainer/build/teleport/
 RUN curl https://apt.releases.teleport.dev/gpg -o /usr/share/keyrings/teleport-archive-keyring.asc \
     && . /etc/os-release \
-    && echo "deb [signed-by=/usr/share/keyrings/teleport-archive-keyring.asc] https://apt.releases.teleport.dev/${ID?} ${VERSION_CODENAME?} stable/v16" | sudo tee /etc/apt/sources.list.d/teleport.list > /dev/null
+    && echo "deb [signed-by=/usr/share/keyrings/teleport-archive-keyring.asc] https://apt.releases.teleport.dev/${ID?} ${VERSION_CODENAME?} stable/v18" | sudo tee /etc/apt/sources.list.d/teleport.list > /dev/null
 
 # 1password
 WORKDIR /devcontainer/build/1password/
@@ -455,11 +455,11 @@ RUN apt-get install -y -q teleport \
     && tsh version \
     && tctl version
 
-# distro package is out of date
- RUN iwr https://cdn.teleport.dev/teleport-v18.11.10-linux-amd64-bin.tar.gz -outfile teleport.tar.gz \
-  && tar xzf teleport.tar.gz \
-  && mv ./teleport/tsh /usr/local/bin/tsh \
-  && tsh version
+# # distro package is out of date
+#  RUN iwr https://cdn.teleport.dev/teleport-v18.11.10-linux-amd64-bin.tar.gz -outfile teleport.tar.gz \
+#   && tar xzf teleport.tar.gz \
+#   && mv ./teleport/tsh /usr/local/bin/tsh \
+#   && tsh version
 
 ################################################################################
 # grpc
