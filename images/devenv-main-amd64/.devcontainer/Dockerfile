@@ -356,7 +356,7 @@ RUN apt-get install -y -q consul \
 
 RUN apt-get install -y -q docker.io docker-compose podman \
     && docker --version \
-    && docker-compose --version \
+    && docker compose version \
     && podman --version;
 
 ################################################################################
