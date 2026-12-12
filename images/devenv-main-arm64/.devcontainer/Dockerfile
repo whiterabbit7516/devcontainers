@@ -492,7 +492,7 @@ RUN apt-get install -y -q protobuf-compiler protobuf-compiler-grpc libprotobuf-d
 # postgres
 ################################################################################
 
-RUN apt-get install -y -q postgresql-16 \
+RUN apt-get install -y -q postgresql-18 \
   && psql --version
 
 ################################################################################
