@@ -51,6 +51,12 @@ RUN apt-get install -y -q apt-transport-https ca-certificates curl \
     && chmod 644 /etc/apt/keyrings/kubernetes-apt-keyring.gpg \
     && echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.35/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
+# gcloud
+WORKDIR /devcontainer/build/gcloud/
+RUN curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg -o google-cloud.key \
+  && gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg ./google-cloud.key \
+  && echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" > /etc/apt/sources.list.d/google-cloud-sdk.list
+
 # teleport
 WORKDIR /devcontainer/build/teleport/
 RUN curl https://apt.releases.teleport.dev/gpg -o /usr/share/keyrings/teleport-archive-keyring.asc \
@@ -374,6 +380,13 @@ RUN iwr "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -outfile "aws
     && aws --version
 
 ################################################################################
+# gcloud
+################################################################################
+
+RUN apt-get install -y -q google-cloud-cli \
+  && gcloud --version;
+
+################################################################################
 # lattitude
 ################################################################################
 
@@ -389,6 +402,14 @@ RUN apt-get install -y -q kubectl kubeadm kubelet \
     && kubectl version --client \
     && kubeadm version \
     && kubelet --version
+
+# kustomize
+WORKDIR /devcontainer/build/kustomize/
+RUN iwr https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.8.3/kustomize_v5.8.3_linux_amd64.tar.gz -outfile kustomize.tar.gz \
+    && tar xzf ./kustomize.tar.gz kustomize \
+    && chmod +x ./kustomize \
+    && mv ./kustomize /usr/local/bin/kustomize \
+    && kustomize version;
 
 # k9s
 WORKDIR /devcontainer/build/k9s/
@@ -506,6 +527,13 @@ RUN apt-get install -y -q postgresql-18 \
   && psql --version
 
 ################################################################################
+# sqlite
+################################################################################
+
+RUN apt-get install -y -q sqlite3 \
+  && sqlite3 --version;
+
+################################################################################
 # redis
 ################################################################################
 
@@ -525,6 +553,13 @@ RUN iwr https://github.com/deviceinsight/kafkactl/releases/download/v5.18.0/kafk
     && chmod +x ./kafkactl \
     && mv ./kafkactl /usr/local/bin/kafkactl \
     && kafkactl version;
+
+################################################################################
+# restic
+################################################################################
+
+RUN apt-get install -y -q restic \
+  && restic version;
 
 ################################################################################
 # solana
