@@ -14,7 +14,7 @@ FROM --platform=linux/arm64 mcr.microsoft.com/devcontainers/base:${IMAGE_VARIANT
 # cache invalidation
 ################################################################################
 
-ARG INVALIDATE_CACHE="counter-49"
+ARG INVALIDATE_CACHE="counter-50"
 ENV INVALIDATE_CACHE=${INVALIDATE_CACHE}
 
 ################################################################################
@@ -513,15 +513,24 @@ RUN iwr https://github.com/fullstorydev/grpcui/releases/download/v1.3.1/grpcui_1
 RUN apt-get install -y -q protobuf-compiler protobuf-compiler-grpc libprotobuf-dev
 
 ################################################################################
-# netbird
+# tailscale
 ################################################################################
 
-WORKDIR /devcontainer/build/netbird/
-RUN iwr https://github.com/netbirdio/netbird/releases/download/v0.85.1/netbird_0.85.1_linux_arm64.tar.gz -outfile netbird.tar.gz \
-  && tar xzf ./netbird.tar.gz netbird \
-  && chmod +x ./netbird \
-  && mv ./netbird /usr/local/bin/netbird \
-  && netbird version;
+WORKDIR /devcontainer/build/tailscale/
+RUN $tailscale = 'tailscale_1.106.5_arm64'; \
+  curl -fsSLo "$tailscale.tgz" "https://pkgs.tailscale.com/stable/$tailscale.tgz" \
+  && "1b73d75f98f3cbc86783b6a8354e1c1935946b025703311cf3dee2ba473b0c14  $tailscale.tgz" | sha256sum --check \
+  && tar -xzf "$tailscale.tgz" -C /usr/local/bin --strip-components=1 "$tailscale/tailscale" "$tailscale/tailscaled" \
+  && Remove-Item "$tailscale.tgz" \
+  && tailscale version \
+  && tailscaled --version;
+
+WORKDIR /devcontainer/build/headscale/
+RUN curl -fsSLo ./headscale https://github.com/juanfont/headscale/releases/download/v0.29.8/headscale_0.29.8_linux_arm64 \
+  && '0b02e6f23e0fc3cbe679f9fd3abf9933f6c579e1cb7fca94e2d921d15948b755  ./headscale' | sha256sum --check \
+  && install -m 0755 ./headscale /usr/local/bin/headscale \
+  && Remove-Item ./headscale \
+  && headscale version;
 
 ################################################################################
 # postgres
