@@ -14,7 +14,7 @@ FROM --platform=linux/arm64 mcr.microsoft.com/devcontainers/base:${IMAGE_VARIANT
 # cache invalidation
 ################################################################################
 
-ARG INVALIDATE_CACHE="counter-50"
+ARG INVALIDATE_CACHE="counter-51"
 ENV INVALIDATE_CACHE=${INVALIDATE_CACHE}
 
 ################################################################################
@@ -358,6 +358,25 @@ RUN apt-get install -y -q vault \
 # nomad
 RUN apt-get install -y -q nomad \
     && nomad version;
+
+# damon
+WORKDIR /devcontainer/build/damon/
+RUN curl -fsSLo damon.tar.gz https://codeload.github.com/hashicorp/damon/tar.gz/d092148b815d4c3dd70fac90dda8c86163a2140d \
+    && '7964bfc41dba8d0b07b29d78c6e3c9384e29ed0596571d7176f1f1551610c1e4  damon.tar.gz' | sha256sum --check \
+    && /usr/bin/mkdir -p src \
+    && tar -xzf damon.tar.gz -C src --strip-components=1 \
+    && /usr/local/go/bin/go -C src build -mod=readonly -o /usr/local/bin/damon ./cmd/damon \
+    && Remove-Item -Recurse -Force src, damon.tar.gz \
+    && damon --version;
+
+# wander
+WORKDIR /devcontainer/build/wander/
+RUN curl -fsSLo wander.tar.gz https://github.com/robinovitch61/wander/releases/download/v1.1.2/wander_1.1.2_Linux_arm64.tar.gz \
+    && '13223246d0429c0bbaa4f1a4166eae978e585b2d06be26117863b561a37770a5  wander.tar.gz' | sha256sum --check \
+    && tar -xzf wander.tar.gz wander \
+    && install -m 0755 ./wander /usr/local/bin/wander \
+    && Remove-Item -Force ./wander, wander.tar.gz \
+    && wander --version;
 
 # consul
 RUN apt-get install -y -q consul \
