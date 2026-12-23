@@ -19,6 +19,7 @@ $directories = @(
   '.copilot', 
   '.gnupg', 
   '.local',
+  '.mongodb',
   '.ssh', 
   '.tmux', 
   '.tsh', 

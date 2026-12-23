@@ -77,11 +77,12 @@
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.claude.json,type=volume,volume-subpath=.claude.json", // used by claude
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.claude/,type=volume,volume-subpath=.claude", // used by claude
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.conductorone/,type=volume,volume-subpath=.conductorone", // used by cone
-     "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.config/,type=volume,volume-subpath=.config", // used by glab, acli, argocd
+     "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.config/,type=volume,volume-subpath=.config", // used by glab, acli, argocd, atlas
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.copilot/,type=volume,volume-subpath=.copilot", // used by copilot
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.env/,type=volume,volume-subpath=.env", // used to store secret env vars
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.gnupg/,type=volume,volume-subpath=.gnupg",
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.local/,type=volume,volume-subpath=.local", // used by various tools to store data
+     "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.mongodb/,type=volume,volume-subpath=.mongodb", // used by mongosh
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.ssh/,type=volume,volume-subpath=.ssh", // used for ssh keys
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.tmux/,type=volume,volume-subpath=.tmux", // used by tmux-resurrect
      "source=devcontainer-whiterabbit7516-devcontainers-data,target=/root/.tsh/,type=volume,volume-subpath=.tsh", // used by tsh
