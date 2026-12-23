@@ -549,6 +549,38 @@ RUN curl -fsSLo ./headscale https://github.com/juanfont/headscale/releases/downl
   && headscale version;
 
 ################################################################################
+# mongodb
+################################################################################
+
+# mongosh
+WORKDIR /devcontainer/build/mongosh/
+RUN $mongosh = 'mongosh-2.14.4-linux-x64'; \
+  curl -fsSLo "$mongosh.tgz" "https://github.com/mongodb-js/mongosh/releases/download/v2.14.4/$mongosh.tgz" \
+  && "1af802ab2bc0230487001d1920fd7ef36bce7088812958e24e84d2b42e36c81d  $mongosh.tgz" | sha256sum --check \
+  && tar -xzf "$mongosh.tgz" -C /usr/local/bin --strip-components=2 "$mongosh/bin/mongosh" "$mongosh/bin/mongosh_crypt_v1.so" \
+  && Remove-Item "$mongosh.tgz" \
+  && mongosh --version;
+
+# database tools (mongodump, mongorestore, mongoexport, mongoimport, mongostat, mongotop, mongofiles, bsondump)
+WORKDIR /devcontainer/build/mongodb-database-tools/
+RUN $tools = 'mongodb-database-tools-ubuntu2404-x86_64-100.20.1'; \
+  curl -fsSLo "$tools.tgz" "https://fastdl.mongodb.org/tools/db/$tools.tgz" \
+  && "20f43dcaa37f5a4841ac5a91da685a488a5ebbd81113c018e25a6b544cc350ea  $tools.tgz" | sha256sum --check \
+  && tar -xzf "$tools.tgz" -C /usr/local/bin --strip-components=2 --wildcards '*/bin/*' \
+  && Remove-Item "$tools.tgz" \
+  && mongodump --version \
+  && mongorestore --version;
+
+# atlas cli
+WORKDIR /devcontainer/build/mongodb-atlas/
+RUN $atlas = 'mongodb-atlas-cli_1.60.3_linux_x86_64'; \
+  curl -fsSLo "$atlas.tar.gz" "https://github.com/mongodb/mongodb-atlas-cli/releases/download/v1.60.3/$atlas.tar.gz" \
+  && "dd0cda869a2568f6a88e5c7fcc9500b0bd363ca4ffe0f1ebc60d4dbe17d41ce0  $atlas.tar.gz" | sha256sum --check \
+  && tar -xzf "$atlas.tar.gz" -C /usr/local/bin --strip-components=2 "$atlas/bin/atlas" \
+  && Remove-Item "$atlas.tar.gz" \
+  && atlas --version;
+
+################################################################################
 # postgres
 ################################################################################
 
