@@ -14,7 +14,7 @@ FROM --platform=linux/arm64 mcr.microsoft.com/devcontainers/base:${IMAGE_VARIANT
 # cache invalidation
 ################################################################################
 
-ARG INVALIDATE_CACHE="counter-52"
+ARG INVALIDATE_CACHE="counter-53"
 ENV INVALIDATE_CACHE=${INVALIDATE_CACHE}
 
 ################################################################################
@@ -45,6 +45,7 @@ RUN wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /us
   && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
 
 # kubernetes
+WORKDIR /devcontainer/build/kubernetes/
 RUN apt-get install -y -q apt-transport-https ca-certificates curl \
     && curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.35/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg \
     && chmod 644 /etc/apt/keyrings/kubernetes-apt-keyring.gpg \
