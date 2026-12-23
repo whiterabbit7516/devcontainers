@@ -413,9 +413,10 @@ RUN apt-get install -y -q google-cloud-cli \
 # lattitude
 ################################################################################
 
-WORKDIR /devcontainer/build/lattitude/
-RUN curl -fsSL https://cli.latitude.sh/install.sh | sh \
-  && lsh --version;
+# erroring: cli.latitude.sh/install.sh returns 403 ("under maintenance for external IPs"); re-enable once restored
+# WORKDIR /devcontainer/build/lattitude/
+# RUN curl -fsSL https://cli.latitude.sh/install.sh | sh \
+#   && lsh --version;
 
 ################################################################################
 # kubernetes
