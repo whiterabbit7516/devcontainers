@@ -14,7 +14,7 @@ FROM --platform=linux/amd64 mcr.microsoft.com/devcontainers/base:${IMAGE_VARIANT
 # cache invalidation
 ################################################################################
 
-ARG INVALIDATE_CACHE="counter-53"
+ARG INVALIDATE_CACHE="counter-54"
 ENV INVALIDATE_CACHE=${INVALIDATE_CACHE}
 
 ################################################################################
@@ -310,6 +310,16 @@ RUN curl -fsSL https://claude.ai/install.sh | bash \
 
 RUN npm install -g @openai/codex \
     && codex --version;
+
+################################################################################
+# antigravity
+################################################################################
+
+WORKDIR /devcontainer/build/antigravity/
+RUN curl -fsSL https://antigravity.google/cli -o install.sh \
+    && bash install.sh --dir /usr/local/bin \
+    && rm install.sh \
+    && agy --version;
 
 ################################################################################
 # opencode
