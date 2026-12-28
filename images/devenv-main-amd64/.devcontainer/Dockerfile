@@ -626,6 +626,20 @@ RUN iwr https://github.com/deviceinsight/kafkactl/releases/download/v5.18.0/kafk
     && kafkactl version;
 
 ################################################################################
+# rabbitmq
+################################################################################
+
+RUN apt-get install -y -q rabbitmq-server \
+    && rabbitmqctl version;
+
+WORKDIR /devcontainer/build/rabbitmq/
+RUN curl -fsSL https://github.com/rabbitmq/rabbitmqadmin-ng/releases/download/v2.35.0/rabbitmqadmin-2.35.0-x86_64-unknown-linux-musl -o rabbitmqadmin \
+    && "8e87764f19e80339abd16f5617bcd9712ad7560b75e123d5e8b8d7922c11ab6e  rabbitmqadmin" | sha256sum -c \
+    && install -m 0755 rabbitmqadmin /usr/local/bin/rabbitmqadmin \
+    && rm rabbitmqadmin \
+    && rabbitmqadmin --version;
+
+################################################################################
 # restic
 ################################################################################
 
