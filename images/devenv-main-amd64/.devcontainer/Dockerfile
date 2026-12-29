@@ -100,6 +100,7 @@ RUN apt-get install -y -q vim ranger file pciutils direnv ripgrep jq jsonnet \
 WORKDIR /devcontainer/build/yq/
 RUN iwr https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64.tar.gz -outfile yq.tar.gz \
   && tar xzf yq.tar.gz \
+  && Remove-Item yq.tar.gz \
   && chmod +x ./yq_linux_amd64 \
   && mv ./yq_linux_amd64 /usr/local/bin/yq \
   && /usr/local/bin/yq --version;
@@ -108,6 +109,7 @@ RUN iwr https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64.
 WORKDIR /devcontainer/build/fzf/
 RUN iwr https://github.com/junegunn/fzf/releases/download/v0.74.0/fzf-0.74.0-linux_amd64.tar.gz -outfile fzf.tar.gz \
   && tar xzf fzf.tar.gz \
+  && Remove-Item fzf.tar.gz \
   && chmod +x fzf \
   && mv fzf /usr/local/bin/fzf \
   && fzf --version;
@@ -123,6 +125,7 @@ RUN iwr https://github.com/apple/pkl/releases/latest/download/pkl-linux-amd64 -o
 WORKDIR /devcontainer/build/btop/
 RUN iwr https://github.com/aristocratos/btop/releases/latest/download/btop-x86_64-unknown-linux-musl.tar.gz -outfile btop.tar.gz \
   && tar xzf ./btop.tar.gz \
+  && Remove-Item btop.tar.gz \
   && chmod +x ./btop/bin/btop \
   && mv ./btop/bin/btop /usr/local/bin/btop
 
@@ -199,6 +202,7 @@ RUN npm install --global @nestjs/cli prettier turbo oclif \
 WORKDIR /devcontainer/build/go/
 RUN iwr https://go.dev/dl/go1.21.6.linux-amd64.tar.gz -outfile go.tar.gz \
   && tar -C /usr/local -xzf ./go.tar.gz \
+  && Remove-Item go.tar.gz \
   && /usr/local/go/bin/go version
 
 ################################################################################
@@ -239,6 +243,7 @@ WORKDIR /devcontainer/build/tmux/
 
 RUN iwr https://github.com/tmux/tmux-builds/releases/download/v3.7c/tmux-3.7c-linux-x86_64.tar.gz -outfile tmux.tar.gz \
   && tar xzf ./tmux.tar.gz \
+  && Remove-Item tmux.tar.gz \
   && chown root:root ./tmux \
   && chmod +x ./tmux \
   && mv ./tmux /usr/local/bin/tmux \
@@ -275,6 +280,7 @@ RUN apt install -y 1password-cli \
 WORKDIR /devcontainer/build/github/
 RUN iwr https://github.com/cli/cli/releases/download/v2.89.0/gh_2.89.0_linux_amd64.tar.gz -outfile gh.tar.gz \
     && tar xzf gh.tar.gz gh_2.89.0_linux_amd64/bin/gh \
+    && Remove-Item gh.tar.gz \
     && mv gh_2.89.0_linux_amd64/bin/gh /usr/local/bin/gh \
     && gh --version;
 
@@ -285,6 +291,7 @@ RUN iwr https://github.com/cli/cli/releases/download/v2.89.0/gh_2.89.0_linux_amd
 WORKDIR /devcontainer/build/gitlab/
 RUN iwr https://gitlab.com/gitlab-org/cli/-/releases/v1.114.0/downloads/glab_1.114.0_linux_amd64.tar.gz -outfile glab.tar.gz \
     && tar xzf glab.tar.gz bin/glab \
+    && Remove-Item glab.tar.gz \
     && mv bin/glab /usr/local/bin/glab \
     && glab --version;
 
@@ -352,6 +359,7 @@ RUN apt-get install -y -q terraform \
 WORKDIR /devcontainer/build/terragrunt/
 RUN iwr https://github.com/gruntwork-io/terragrunt/releases/latest/download/terragrunt_linux_amd64.tar.gz -outfile terragrunt.tar.gz \
     && tar xzf terragrunt.tar.gz \
+    && Remove-Item terragrunt.tar.gz \
     && chmod +x ./terragrunt_linux_amd64 \
     && mv ./terragrunt_linux_amd64 /usr/local/bin/terragrunt \
     && terragrunt --version;
@@ -437,6 +445,7 @@ RUN apt-get install -y -q kubectl kubeadm kubelet \
 WORKDIR /devcontainer/build/kustomize/
 RUN iwr https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.8.3/kustomize_v5.8.3_linux_amd64.tar.gz -outfile kustomize.tar.gz \
     && tar xzf ./kustomize.tar.gz kustomize \
+    && Remove-Item kustomize.tar.gz \
     && chmod +x ./kustomize \
     && mv ./kustomize /usr/local/bin/kustomize \
     && kustomize version;
@@ -445,6 +454,7 @@ RUN iwr https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize
 WORKDIR /devcontainer/build/k9s/
 RUN iwr https://github.com/derailed/k9s/releases/latest/download/k9s_Linux_amd64.tar.gz -outfile k9s.tar.gz \
     && tar xzf k9s.tar.gz k9s \
+    && Remove-Item k9s.tar.gz \
     && mv k9s /usr/local/bin/k9s \
     && k9s version
 
@@ -452,6 +462,7 @@ RUN iwr https://github.com/derailed/k9s/releases/latest/download/k9s_Linux_amd64
 WORKDIR /devcontainer/build/kubectx/
 RUN iwr https://github.com/ahmetb/kubectx/releases/download/v0.9.5/kubectx_v0.9.5_linux_x86_64.tar.gz -outfile kubectx.tar.gz \
     && tar xzf kubectx.tar.gz kubectx \
+    && Remove-Item kubectx.tar.gz \
     && mv kubectx /usr/local/bin/kubectx \
     && kubectx --help
 
@@ -459,6 +470,7 @@ RUN iwr https://github.com/ahmetb/kubectx/releases/download/v0.9.5/kubectx_v0.9.
 WORKDIR /devcontainer/build/kubens/
 RUN iwr https://github.com/ahmetb/kubectx/releases/download/v0.9.5/kubens_v0.9.5_linux_x86_64.tar.gz -outfile kubens.tar.gz \
     && tar xzf kubens.tar.gz kubens \
+    && Remove-Item kubens.tar.gz \
     && mv kubens /usr/local/bin/kubens \
     && kubens --help
 
@@ -466,6 +478,7 @@ RUN iwr https://github.com/ahmetb/kubectx/releases/download/v0.9.5/kubens_v0.9.5
 WORKDIR /devcontainer/build/kubeseal/
 RUN iwr https://github.com/bitnami-labs/sealed-secrets/releases/download/v0.28.0/kubeseal-0.28.0-linux-amd64.tar.gz -outfile kubeseal.tar.gz \
     && tar xzf kubeseal.tar.gz kubeseal \
+    && Remove-Item kubeseal.tar.gz \
     && chmod +x ./kubeseal \
     && mv kubeseal /usr/local/bin/kubeseal \
     && kubeseal --version
@@ -474,6 +487,7 @@ RUN iwr https://github.com/bitnami-labs/sealed-secrets/releases/download/v0.28.0
 WORKDIR /devcontainer/build/helm/
 RUN iwr https://get.helm.sh/helm-v3.17.0-linux-amd64.tar.gz -outfile helm.tar.gz \
     && tar xzf helm.tar.gz linux-amd64/helm \
+    && Remove-Item helm.tar.gz \
     && mv linux-amd64/helm /usr/local/bin/helm \
     && helm version
 
@@ -523,6 +537,7 @@ RUN apt-get install -y -q teleport \
 WORKDIR /devcontainer/build/grpcurl/
 RUN iwr https://github.com/fullstorydev/grpcurl/releases/download/v1.9.1/grpcurl_1.9.1_linux_x86_64.tar.gz -outfile grpcurl.tar.gz \
     && tar xzf grpcurl.tar.gz \
+    && Remove-Item grpcurl.tar.gz \
     && chmod +x ./grpcurl \
     && mv ./grpcurl /usr/local/bin/grpcurl \
     && grpcurl -version
@@ -531,6 +546,7 @@ RUN iwr https://github.com/fullstorydev/grpcurl/releases/download/v1.9.1/grpcurl
 WORKDIR /devcontainer/build/grpcui/
 RUN iwr https://github.com/fullstorydev/grpcui/releases/download/v1.4.1/grpcui_1.4.1_linux_x86_64.tar.gz -outfile grpcui.tar.gz \
     && tar xzf grpcui.tar.gz \
+    && Remove-Item grpcui.tar.gz \
     && chmod +x ./grpcui \
     && mv ./grpcui /usr/local/bin/grpcui \
     && grpcui -version
@@ -630,6 +646,7 @@ RUN apt-get install -y -q kafkacat \
 WORKDIR /devcontainer/build/kafkactl/
 RUN iwr https://github.com/deviceinsight/kafkactl/releases/download/v5.18.0/kafkactl_5.18.0_linux_amd64.tar.gz -outfile kafkactl.tar.gz \
     && tar xzf kafkactl.tar.gz \
+    && Remove-Item kafkactl.tar.gz \
     && chmod +x ./kafkactl \
     && mv ./kafkactl /usr/local/bin/kafkactl \
     && kafkactl version;
@@ -729,6 +746,7 @@ RUN curl -L https://foundry.paradigm.xyz | bash \
  WORKDIR /devcontainer/build/cone/
  RUN iwr https://github.com/ConductorOne/cone/releases/download/v0.0.41/cone-v0.0.41-linux-amd64.tar.gz -outfile cone.tar.gz \
    && tar xzf cone.tar.gz \
+   && Remove-Item cone.tar.gz \
    && chmod +x cone \
    && mv cone /usr/local/bin/cone \
    && cone --version;
