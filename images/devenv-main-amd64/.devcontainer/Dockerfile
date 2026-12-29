@@ -30,26 +30,26 @@ USER root
 
 # apt tools
 RUN apt-get update -q \
-  && sudo apt-get install -y -q wget apt-transport-https software-properties-common
+  && apt-get install -y -q wget apt-transport-https software-properties-common
 
 # microsoft
 WORKDIR /devcontainer/build/microsoft/
 RUN wget -q https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb \
-  && sudo dpkg -i packages-microsoft-prod.deb 
+  && dpkg -i packages-microsoft-prod.deb 
 # temporary until base:ubuntu-24.10 is available
 RUN add-apt-repository -y ppa:dotnet/backports
 
 # hashicorp
 WORKDIR /devcontainer/build/hashicorp/
-RUN wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg \
-  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+RUN wget -O - https://apt.releases.hashicorp.com/gpg | gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg \
+  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | tee /etc/apt/sources.list.d/hashicorp.list
 
 # kubernetes
 WORKDIR /devcontainer/build/kubernetes/
 RUN apt-get install -y -q apt-transport-https ca-certificates curl \
     && curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.35/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg \
     && chmod 644 /etc/apt/keyrings/kubernetes-apt-keyring.gpg \
-    && echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.35/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+    && echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.35/deb/ /" | tee /etc/apt/sources.list.d/kubernetes.list
 
 # gcloud
 WORKDIR /devcontainer/build/gcloud/
@@ -61,16 +61,16 @@ RUN curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg -o google-c
 WORKDIR /devcontainer/build/teleport/
 RUN curl https://apt.releases.teleport.dev/gpg -o /usr/share/keyrings/teleport-archive-keyring.asc \
     && . /etc/os-release \
-    && echo "deb [signed-by=/usr/share/keyrings/teleport-archive-keyring.asc] https://apt.releases.teleport.dev/${ID?} ${VERSION_CODENAME?} stable/v18" | sudo tee /etc/apt/sources.list.d/teleport.list > /dev/null
+    && echo "deb [signed-by=/usr/share/keyrings/teleport-archive-keyring.asc] https://apt.releases.teleport.dev/${ID?} ${VERSION_CODENAME?} stable/v18" | tee /etc/apt/sources.list.d/teleport.list > /dev/null
 
 # 1password
 WORKDIR /devcontainer/build/1password/
-RUN curl -sS https://downloads.1password.com/linux/keys/1password.asc | sudo gpg --dearmor --output /usr/share/keyrings/1password-archive-keyring.gpg \
-  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/1password-archive-keyring.gpg] https://downloads.1password.com/linux/debian/$(dpkg --print-architecture) stable main" | sudo tee /etc/apt/sources.list.d/1password.list \
-  && sudo mkdir -p /etc/debsig/policies/AC2D62742012EA22/ \
-  && curl -sS https://downloads.1password.com/linux/debian/debsig/1password.pol | sudo tee /etc/debsig/policies/AC2D62742012EA22/1password.pol \
-  && sudo mkdir -p /usr/share/debsig/keyrings/AC2D62742012EA22 \
-  && curl -sS https://downloads.1password.com/linux/keys/1password.asc | sudo gpg --dearmor --output /usr/share/debsig/keyrings/AC2D62742012EA22/debsig.gpg
+RUN curl -sS https://downloads.1password.com/linux/keys/1password.asc | gpg --dearmor --output /usr/share/keyrings/1password-archive-keyring.gpg \
+  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/1password-archive-keyring.gpg] https://downloads.1password.com/linux/debian/$(dpkg --print-architecture) stable main" | tee /etc/apt/sources.list.d/1password.list \
+  && mkdir -p /etc/debsig/policies/AC2D62742012EA22/ \
+  && curl -sS https://downloads.1password.com/linux/debian/debsig/1password.pol | tee /etc/debsig/policies/AC2D62742012EA22/1password.pol \
+  && mkdir -p /usr/share/debsig/keyrings/AC2D62742012EA22 \
+  && curl -sS https://downloads.1password.com/linux/keys/1password.asc | gpg --dearmor --output /usr/share/debsig/keyrings/AC2D62742012EA22/debsig.gpg
 
 # RUN add-apt-repository universe
 COPY etc.apt.preferences /etc/apt/preferences
@@ -137,7 +137,7 @@ RUN apt-get install -y -q iputils-ping dnsutils socat ipcalc dnsmasq wireguard \
     tcpdump mtr-tiny traceroute iproute2 nmap netcat-openbsd iperf3 ethtool \
     conntrack nftables iputils-arping iputils-tracepath openssl \
     charon-systemd strongswan-swanctl
-RUN echo "wireshark-common wireshark-common/install-setuid boolean true" | sudo debconf-set-selections
+RUN echo "wireshark-common wireshark-common/install-setuid boolean true" | debconf-set-selections
 RUN apt-get install -y -q wireshark tshark termshark
 
 ################################################################################
@@ -366,7 +366,7 @@ RUN iwr https://github.com/gruntwork-io/terragrunt/releases/latest/download/terr
 
 # vault
 RUN apt-get install -y -q vault \
-    && sudo apt-get install --reinstall -y -q vault \
+    && apt-get install --reinstall -y -q vault \
     && vault version;
 
 # nomad
@@ -412,7 +412,7 @@ RUN apt-get install -y -q docker.io docker-compose podman \
 WORKDIR /devcontainer/build/aws/
 RUN iwr "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -outfile "awscliv2.zip" \
     && unzip -q awscliv2.zip \
-    && sudo ./aws/install \
+    && ./aws/install \
     && rm -rf aws* \
     && aws --version
 
