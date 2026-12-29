@@ -562,6 +562,15 @@ RUN curl -fsSLo ./headscale https://github.com/juanfont/headscale/releases/downl
 # mongodb
 ################################################################################
 
+# community server
+WORKDIR /devcontainer/build/mongodb-server/
+RUN $mongoServer = 'mongodb-linux-x86_64-ubuntu2604-9.0.9'; \
+  curl -fsSLo "$mongoServer.tgz" "https://fastdl.mongodb.org/linux/$mongoServer.tgz" \
+  && "423da0b5c1d434e242a3f13baaacd21bacb3b636380ea8ddfb5a45eea2c99088  $mongoServer.tgz" | sha256sum --check \
+  && tar -xzf "$mongoServer.tgz" -C /usr/local/bin --strip-components=2 "$mongoServer/bin/mongod" \
+  && Remove-Item "$mongoServer.tgz" \
+  && mongod --version;
+
 # mongosh
 WORKDIR /devcontainer/build/mongosh/
 RUN $mongosh = 'mongosh-2.14.4-linux-x64'; \
