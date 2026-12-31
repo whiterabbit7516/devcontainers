@@ -1,7 +1,8 @@
 {
 	"folders": [
     {
-      "path": "/workspace/repos/whiterabbit7516/devcontainers/"
+      "name": "workspace",
+      "path": "/workspace/"
     },
     {
       "path": "/workspace/scratch/"
@@ -12,6 +13,7 @@
   ],
   "settings": {
     "window.titleSeparator": " | ",
-    "window.title": "${rootName}${separator}${profileName}"
+    "window.title": "${rootName}${separator}${profileName}",
+    "powershell.cwd": "workspace"
   }
 }
