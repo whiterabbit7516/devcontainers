@@ -12,27 +12,27 @@ Invoke-Docker pull ghcr.io/whiterabbit7516/devcontainers/devenv-main-arm64:lates
 Invoke-Docker volume create devcontainer-whiterabbit7516-devcontainers-data
 
 $directories = @(
-  '.aws', 
-  '.claude', 
-  '.conductorone', 
-  '.config', 
-  '.copilot', 
-  '.gnupg', 
-  '.local',
-  '.mongodb',
-  '.ssh', 
-  '.tmux', 
-  '.tsh', 
-  '.vcluster', 
-  'repos', 
-  'scratch'
+  'home/.aws',
+  'home/.claude',
+  'home/.conductorone',
+  'home/.config',
+  'home/.copilot',
+  'home/.gnupg',
+  'home/.local',
+  'home/.mongodb',
+  'home/.ssh',
+  'home/.tmux',
+  'home/.tsh',
+  'home/.vcluster',
+  'workspace/repos',
+  'workspace/scratch'
 )
 
 $files = @(
-  '.claude.json',
-  '.env',
-  '.gitconfig',
-  'z-location.db'
+  'home/.claude.json',
+  'home/.env',
+  'home/.gitconfig',
+  'home/z-location.db'
 )
 
 foreach ($directory in $directories) {
