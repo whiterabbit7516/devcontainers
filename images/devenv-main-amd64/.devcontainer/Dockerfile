@@ -80,8 +80,14 @@ RUN apt-get update -q
 # powershell
 ################################################################################
 
-RUN apt-get install -y -q powershell \
-  && pwsh --version;
+WORKDIR /devcontainer/build/powershell/
+RUN curl -L -o /tmp/powershell.tar.gz https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/powershell-7.7.1-linux-x64.tar.gz \
+    && mkdir -p /opt/microsoft/powershell/7 \
+    && tar zxf /tmp/powershell.tar.gz -C /opt/microsoft/powershell/7 \
+    && rm -f /tmp/powershell.tar.gz \
+    && chmod +x /opt/microsoft/powershell/7/pwsh \
+    && ln -s /opt/microsoft/powershell/7/pwsh /usr/bin/pwsh \
+    && pwsh --version;
 
 RUN pwsh -noni -nol -nop -c Install-Module PSReadLine,PSFzf,ZLocation,Powershell-Yaml,pwsh-dotenv -Scope AllUsers -Force;
 
