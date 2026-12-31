@@ -14,7 +14,7 @@ FROM --platform=linux/arm64 mcr.microsoft.com/devcontainers/base:${IMAGE_VARIANT
 # cache invalidation
 ################################################################################
 
-ARG INVALIDATE_CACHE="counter-54"
+ARG INVALIDATE_CACHE="counter-55"
 ENV INVALIDATE_CACHE=${INVALIDATE_CACHE}
 
 ################################################################################
@@ -406,9 +406,10 @@ RUN apt-get install -y -q consul \
 # docker
 ################################################################################
 
-RUN apt-get install -y -q docker.io docker-compose podman \
+RUN apt-get install -y -q docker.io docker-compose docker-buildx podman \
     && docker --version \
     && docker compose version \
+    && docker buildx version \
     && podman --version;
 
 ################################################################################
